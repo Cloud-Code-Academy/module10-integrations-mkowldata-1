@@ -6,7 +6,7 @@
  * Key Behaviors:
  * 1. When a new Contact is inserted and doesn't have a value for the DummyJSON_Id__c field, the trigger generates a random number between 0 and 100 for it.
  * 2. Upon insertion, if the generated or provided DummyJSON_Id__c value is less than or equal to 100, the trigger initiates the getDummyJSONUserFromId API call.
- * 3. If a Contact record is updated and the DummyJSON_Id__c value is greater than 100, the trigger initiates the postCreateDummyJSONUser API call.
+ * 3. If a Contact record is updated and theagr than 100, the trigger initiates the postCreateDummyJSONUser API call.
  * 
  * Best Practices for Callouts in Triggers:
  * 
@@ -16,13 +16,23 @@
  * 
  * Optional Challenge: Use a trigger handler class to implement the trigger logic.
  */
-trigger ContactTrigger on Contact(before insert) {
+trigger ContactTrigger on Contact(before insert, after insert, after update) {
 	// When a contact is inserted
 	// if DummyJSON_Id__c is null, generate a random number between 0 and 100 and set this as the contact's DummyJSON_Id__c value
-
+	if (Trigger.isBefore && Trigger.isInsert) {
+		ContactTriggerHelper.generateRandomNumber(Trigger.new);
+	}
+	
 	//When a contact is inserted
 	// if DummyJSON_Id__c is less than or equal to 100, call the getDummyJSONUserFromId API
-
+	if (Trigger.isAfter && Trigger.isInsert) {
+		ContactTriggerHelper.updateContactLessThanOneHundred(Trigger.new);
+	}
+	
+	
 	//When a contact is updated
 	// if DummyJSON_Id__c is greater than 100, call the postCreateDummyJSONUser API
+	if (Trigger.isAfter && Trigger.isUpdate) {
+		ContactTriggerHelper.updateContactGreaterThanOneHundred(Trigger.new);
+	}
 }

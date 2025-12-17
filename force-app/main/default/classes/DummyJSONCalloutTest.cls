@@ -205,7 +205,7 @@ public with sharing class DummyJSONCalloutTest {
 			WHERE Id = :cont.Id
 		];
 
-		// Verify the contact was updated correctly
+		//Verify the contact was updated correctly
 		System.assertNotEquals(
 			null,
 			updatedContact.DummyJSON_Last_Updated__c,
